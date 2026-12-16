@@ -32,3 +32,20 @@ hit later, since some skills act after a delay (thorns: 0.1 s).
 - 22 races, 17 shop items, 34 chat commands: no error.
 - 8 minutes with 10 bots, races and levels scrambled every round, items, ultimates: no error.
 - XP saved and loaded with SQLite: race, level, XP, gold and skills.
+
+## Results (CS:S build 11345315, update of December 15, 2026)
+
+Metamod:Source 1.12.0-dev+1231. 32-bit server with SourceMod 1.12.0.7266 and its `ClanTagOffset` set to 35 (see
+INSTALLATION.md, "Requirements"), package built with 1.12.0.7266; 64-bit server (`srcds_run_64`) with SourceMod
+1.13.0.7509 x64, package built with 1.13.0.7509. Same results on both:
+
+- 22 races at max level, 17 shop items and 34 chat commands: no error during the tests. On 64-bit, one error was
+  logged right after the race test: `w3t_matrix` removes the races when it ends, while Luna's Eclipse was still
+  firing, and Eclipse does not stop when its caster loses the race ("bad race 0", `War3Source_028_Luna.sp`). This
+  does not depend on the server: it can happen whenever the caster's race changes during an Eclipse.
+- A game with 10 bots, races and items, XP x4 (5 minutes on 32-bit, 3 on 64-bit): XP and gold for the bots,
+  level-ups with their skill point (seen on 32-bit); no SourceMod error, no crash. `w3t_kill`, on both: 100 XP and 2
+  gold per kill, levels 0 to 3.
+- War3Source creates its tables in SourceMod's local SQLite database.
+- Checked on a bot with a separate test plugin: `CS_RespawnPlayer`, `CS_DropWeapon`, `CS_SetClientClanTag` and
+  `CS_GetClientClanTag`.

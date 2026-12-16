@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.130 for SourceMod 1.12 – 2026-12-16
+
+Checked with the Counter-Strike: Source update of December 15, 2026 (game build 11345315), on the 32-bit server and
+on Valve's new 64-bit server. Test results in [test/README.md](test/README.md).
+
+- **SourceMod 1.13 compiler**: its current builds (1.13.0.7509) no longer compare an untagged value with a float
+  (`error 461`), and every plugin failed to build, because one such comparison is in `War3Source_Interface.inc`,
+  included by all of them. The two comparisons concerned now read the value as a float (`LastChangeTeamTime` in
+  `War3Source_Interface.inc`, `fGlowSetTime` in `War3Source_Engine_BuffSpeedGravGlow.sp`); they give the same
+  results as before.
+- **64-bit server**: works with Metamod:Source 1.12 and the 64-bit SourceMod 1.13, with plugins built by the
+  SourceMod 1.13 compiler (INSTALLATION.md, "64-bit server").
+- **32-bit server**: works as before, once SourceMod's gamedata is up to date for the game update (`ClanTagOffset`
+  `35` on Linux: SourceMod 1.12.0.7267 and later 1.12 builds, or the automatic gamedata update and a restart). With
+  the older value, reading a clan tag can crash the server, and the Clan Bonus XP addon reads clan tags
+  (INSTALLATION.md, "Requirements").
+- Release packages: `War3Source-CSS-SM1.12.zip` (32-bit server, SourceMod 1.12 and later) and
+  `War3Source-CSS-SM1.13-x64.zip` (64-bit server, SourceMod 1.13).
+
 ## 2.130 for SourceMod 1.12 – 2026-10-28
 
 War3Source 2.130 (last upstream commit `09be370`, July 2016) updated for SourceMod 1.12 (and 1.13 dev) and

@@ -1737,7 +1737,7 @@ stock CheckRaceTeamLimit(raceid, team){
       {
         if(GetClientTeam(i)==team)
         {
-          if(W3GetPlayerProp(i,LastChangeTeamTime)>youngest){
+          if(view_as<float>(W3GetPlayerProp(i,LastChangeTeamTime))>youngest){
             target=i;
             youngest=W3GetPlayerProp(i,LastChangeTeamTime);
           }

@@ -165,7 +165,7 @@ public Action:DeciSecondTimer(Handle:timer)
                         settime=Float:W3GetBuff(client,fGlowSetTime,i);
                     }
                     else if(W3GetBuff(client,iGlowPriority,i)==highestvalue&&highestvalue>0){ //equal priority
-                        if(W3GetBuff(client,fGlowSetTime,i)>settime){ //only if this one set it sooner
+                        if(view_as<float>(W3GetBuff(client,fGlowSetTime,i))>settime){ //only if this one set it sooner
                             highestvalue=W3GetBuff(client,iGlowPriority,i);
                             bestindex=i;
                             settime=Float:W3GetBuff(client,fGlowSetTime,i);

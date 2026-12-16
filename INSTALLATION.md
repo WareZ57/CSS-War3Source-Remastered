@@ -2,7 +2,9 @@
 
 ## Supported Games ##
 
-* Counter-Strike: Source (tested with the 2025 version of the game, SourceMod 1.12)
+* Counter-Strike: Source: tested with the game update of December 15, 2026 (game build 11345315), on the 32-bit
+  server with SourceMod 1.12 and on the 64-bit server with SourceMod 1.13 (see [64-bit server](#64-bit-server));
+  before that, with the 2025 version of the game.
 * Team Fortress 2, Counter-Strike: Global Offensive, Left 4 Dead 1 and 2: the code is kept and compiles, but was
   not tested with current versions of these games.
 
@@ -11,7 +13,13 @@ If you plan to run War3Source with a Left4Dead game you will have to get custom 
 ## Requirements ##
 
 * Metamod:Source 1.12 or later (https://www.metamodsource.net/downloads.php?branch=stable)
-* SourceMod 1.12 or later (https://www.sourcemod.net/downloads.php?branch=stable)
+* SourceMod 1.12 or later (https://www.sourcemod.net/downloads.php?branch=stable); on the 64-bit server, the
+  64-bit build of SourceMod 1.13 (see [64-bit server](#64-bit-server)).
+* Since the game update of December 15, 2026, the 32-bit Linux server needs SourceMod gamedata made for that update:
+  `ClanTagOffset` must be `35` for `linux` in `addons/sourcemod/gamedata/sm-cstrike.games/game.css.txt`. SourceMod
+  1.12.0.7267 and later 1.12 builds have it (SourceMod 1.13.0.7509 does not yet), and SourceMod's automatic gamedata
+  update (on by default) fetches it, in use after a server restart. With the older value (`23`), reading a player's
+  clan tag can crash the server, and the Clan Bonus XP addon reads it each time a player earns XP.
 * Optional: the SteamWorks extension (https://github.com/KyleSanderson/SteamWorks/releases), only for the Clan
   Bonus XP addon with `war3_bonusclan_id`
 
@@ -22,7 +30,8 @@ If you plan to run War3Source with a Left4Dead game you will have to get custom 
        SPCOMP=/path/to/sourcemod-1.12/addons/sourcemod/scripting/spcomp64 tools/build.sh
 
    Build with the SourceMod **1.12** compiler: its plugins load on SourceMod 1.12 and later, while plugins built
-   with the 1.13 compiler do not load on SourceMod 1.12 ("unsupported version").
+   with the 1.13 compiler do not load on SourceMod 1.12 ("unsupported version"). For the 64-bit server, see
+   [64-bit server](#64-bit-server).
 
 2. Copy the content of the zip or of `build/package` (`addons`, `cfg`, `sound`) into the server's `cstrike` folder, where
    Metamod and SourceMod already created an `addons` folder.
@@ -31,6 +40,18 @@ If you plan to run War3Source with a Left4Dead game you will have to get custom 
 
 `addons/sourcemod/plugins/disabled` contains the plugins for other games (TF2, Left 4 Dead): leave them there on
 Counter-Strike: Source.
+
+## 64-bit server ##
+
+Since the update of December 15, 2026, Counter-Strike: Source also comes with Valve's 64-bit dedicated server
+(`srcds_run_64`). War3Source runs on it with Metamod:Source 1.12 and the 64-bit build of SourceMod 1.13, with plugins
+built by the SourceMod **1.13** compiler: download `War3Source-CSS-SM1.13-x64.zip` from the latest release, or build
+the package with
+
+    SPCOMP=/path/to/sourcemod-1.13/addons/sourcemod/scripting/spcomp64 tools/build.sh
+
+and install it as above. Tested on the game build of that update with SourceMod 1.13.0.7509, see
+[test/README.md](test/README.md).
 
 ## Database ##
 

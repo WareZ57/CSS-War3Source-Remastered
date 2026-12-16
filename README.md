@@ -4,9 +4,14 @@
 > longer compiled with current SourceMod; it now does, several gameplay bugs are fixed and XP is saved with
 > SQLite out of the box. See [CHANGELOG.md](CHANGELOG.md) and [INSTALLATION.md](INSTALLATION.md).
 >
-> **Install:** download `War3Source-CSS-SM1.12.zip` from the
-> [latest release](https://github.com/WareZ57/CSS-War3Source-Remastered/releases/latest) and drop its content into
-> your server's `cstrike` folder (Metamod:Source and SourceMod 1.12 or later required).
+> **Install:** download `War3Source-CSS-SM1.12.zip` (32-bit server) or `War3Source-CSS-SM1.13-x64.zip` (64-bit
+> server) from the [latest release](https://github.com/WareZ57/CSS-War3Source-Remastered/releases/latest) and drop
+> its content into your server's `cstrike` folder (Metamod:Source 1.12 and SourceMod 1.12 or later required, the
+> 64-bit SourceMod 1.13 on the 64-bit server).
+>
+> **Game update of December 15, 2026:** checked on the updated game, on the 32-bit server and on Valve's new 64-bit
+> server. On the 32-bit server, SourceMod's gamedata must be up to date for that update, see
+> [INSTALLATION.md](INSTALLATION.md#requirements).
 >
 > War3Source was created by Anthony Iacono ("pimpinjuice"), then led by Yi (Derek) Luo ("Ownz", DarkEnergy) and the
 > War3Source community (see below); their history is kept in this repository.
