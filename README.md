@@ -1,5 +1,8 @@
 # War3Source (W3S) #
 
+**Requires** Metamod:Source 1.12 and SourceMod: 1.12 or later on the 32-bit server, the 64-bit SourceMod 1.13 on the
+64-bit server.
+
 > **This version is updated for SourceMod 1.12 and Counter-Strike: Source as of 2025.** The upstream code no
 > longer compiled with current SourceMod; it now does, several gameplay bugs are fixed and XP is saved with
 > SQLite out of the box. See [CHANGELOG.md](CHANGELOG.md) and [INSTALLATION.md](INSTALLATION.md).

@@ -41,11 +41,29 @@ INSTALLATION.md, "Requirements"), package built with 1.12.0.7266; 64-bit server 
 
 - 22 races at max level, 17 shop items and 34 chat commands: no error during the tests. On 64-bit, one error was
   logged right after the race test: `w3t_matrix` removes the races when it ends, while Luna's Eclipse was still
-  firing, and Eclipse does not stop when its caster loses the race ("bad race 0", `War3Source_028_Luna.sp`). This
-  does not depend on the server: it can happen whenever the caster's race changes during an Eclipse.
+  firing, and Eclipse did not stop when its caster lost the race ("bad race 0", `War3Source_028_Luna.sp`). This
+  did not depend on the server: it could happen whenever the caster's race changed during an Eclipse. Fixed in
+  2.131, see below.
 - A game with 10 bots, races and items, XP x4 (5 minutes on 32-bit, 3 on 64-bit): XP and gold for the bots,
   level-ups with their skill point (seen on 32-bit); no SourceMod error, no crash. `w3t_kill`, on both: 100 XP and 2
   gold per kill, levels 0 to 3.
 - War3Source creates its tables in SourceMod's local SQLite database.
 - Checked on a bot with a separate test plugin: `CS_RespawnPlayer`, `CS_DropWeapon`, `CS_SetClientClanTag` and
   `CS_GetClientClanTag`.
+
+## Results (2.131, same game build and servers)
+
+Tested with the two zips of the 2.131 release, each unzipped as is into `cstrike` of the 32-bit server (SourceMod
+1.12.0.7266, `ClanTagOffset` 35) and of the 64-bit server (SourceMod 1.13.0.7509 x64):
+
+- Luna's Eclipse: `w3t_matrix 22 22 1` run again and again (the race test that ends while the Eclipse is still
+  firing). Before the fix (2.130, 64-bit): 40 runs, 4 with the Eclipse hitting the CT bot, 5 "bad race 0" errors.
+  With 2.131: 25 runs on each server, 3 of them with the Eclipse hitting the CT bot on each, no error. The Eclipse
+  still fires while its caster is Luna.
+- 22 races at max level, 17 shop items, 34 chat commands, `w3t_kill` (100 XP and 2 gold per kill, levels 0 to 3):
+  no error, on both servers.
+- A 4-minute game with 10 bots, races and items, XP x4: XP and gold for the bots (a level-up seen on 64-bit), no
+  SourceMod error, no crash, no server restart.
+- `CS_RespawnPlayer`, `CS_DropWeapon` and the clan tag checked again with the separate test plugin.
+- The zips alone, on a server with only Metamod:Source and SourceMod (official builds, no setting changed): see
+  the release notes.

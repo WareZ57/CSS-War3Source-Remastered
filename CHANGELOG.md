@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.131 for SourceMod 1.12 – 2026-12-16
+
+- **Luna – Eclipse** kept firing after its caster changed race: the beams then looked up the skill names of the new
+  race, and with no race (race 0) SourceMod logged "bad race 0" (seen once while testing 2.130 on the 64-bit
+  server). The Eclipse now ends as soon as its caster is dead or no longer Luna.
+- Release packages, to unzip into `cstrike`: `War3Source-CSS-SM1.12.zip` (32-bit server) and
+  `War3Source-CSS-SM1.13-x64.zip` (64-bit server). Tested on both, see [test/README.md](test/README.md).
+
 ## 2.130 for SourceMod 1.12 – 2026-12-16
 
 Checked with the Counter-Strike: Source update of December 15, 2026 (game build 11345315), on the 32-bit server and

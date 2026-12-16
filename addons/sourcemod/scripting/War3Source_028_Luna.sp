@@ -240,7 +240,8 @@ public Action:Timer_EclipseLoop( Handle:timer, any:attacker )
 {
 
     EclipseAmountLeft[attacker]--;
-    if( ValidPlayer(attacker,true))
+    // the caster must still be alive and still be Luna: a race change during the Eclipse ends it
+    if( ValidPlayer(attacker,true) && War3_GetRace(attacker)==thisRaceID )
     {
         //get list of players
         new playerlist[MAXPLAYERSCUSTOM];
@@ -273,6 +274,10 @@ public Action:Timer_EclipseLoop( Handle:timer, any:attacker )
             CreateTimer(0.5, Timer_EclipseLoop, any:attacker);
         }
 
+    }
+    else
+    {
+        EclipseAmountLeft[attacker]=0;
     }
 }
 
